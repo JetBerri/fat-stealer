@@ -47,7 +47,7 @@ def menu() -> None:
     time.sleep(2)
 
     answer = input(
-        "\nDid you change the IP, PORT and WebHook in the Stealer.py file? [y(es)/n(o)/h(elp)]: "
+        "\nDid you edit config.json (webhook, backdoor IP and port)? [y(es)/n(o)/h(elp)]: "
     )
 
     if answer.lower().startswith("y"):
@@ -85,16 +85,16 @@ def help_screen() -> None:
 
     Hey, I'm Jet, I'm gonna help you with this tool because it is
     not completely auto for the moment. To use this tool you
-    will have to edit WEBHOOK_URL, IP AND PORT. Do it by:
+    will have to edit config.json. Do it by:
 
-    1) Go to malware.py and look for TokenGrabber(). Add a
-       webhook URL near line 75 (WEBHOOK_URL variable).
+    1) webhook_url: the Discord webhook that receives the stolen data.
 
-    2) For changing the IP and PORT in the client side, go to
-       BackdoorClient() and change them at lines 40-42.
+    2) backdoor_host / backdoor_port: the IP and port the backdoor
+       client connects to (must match what the server binds to).
 
-    3) For changing the IP and PORT from the server side go to
-       server.py lines 4-5 and do the same as before.
+    Everything else (include_passwords, include_cookies, max_guilds,
+    inject_into_discord, restart_after_stolen) has sensible defaults
+    and can stay as is.
 
 
     Thanks for using!!
