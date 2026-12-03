@@ -19,6 +19,11 @@ HOST = "127.0.0.1"
 PORT = 8080
 BACKLOG = 1
 
+BANNER = """
+[+] fat-stealer server running on {host}:{port}
+[+] Waiting for victim to connect...
+""".format(host=HOST, port=PORT)
+
 
 def accept_connections() -> None:
     """Start the server and accept incoming connections.
