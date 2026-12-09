@@ -1,3 +1,2 @@
 # Third-party dependencies (stdlib not listed)
-pygame>=2.5.0
 cryptography>=42.0
