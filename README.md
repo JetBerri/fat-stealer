@@ -152,10 +152,17 @@ JS payload into Discord's core:
 ```
 
 Discord loads that file on every start, so the injection survives
-restarts and does not require discord.exe to be running. The payload
-hooks `webRequest.onCompleted` on `/auth/login` (username + password in
-plaintext) and on Stripe (new cards), and reports the active token at
-startup.
+restarts and does not require discord.exe to be running. On every start
+the payload:
+
+- Hooks `webRequest.onCompleted` on `/auth/login` (username + password
+  in plaintext) and on Stripe (new cards), and reports the active token.
+- Blocks the QR login endpoints, forcing the victim through the
+  password form where the credentials are visible.
+- Forces a one-shot logout: if a session token exists, the session is
+  cleared and Discord relaunches onto the login screen, so the next
+  password entry is captured. The logout happens once per stealer run
+  (the injector re-arms the marker on every run).
 
 ## Exactly what it steals
 
