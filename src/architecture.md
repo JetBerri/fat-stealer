@@ -49,7 +49,7 @@ ntdll.dll.
 Finds a live thread in the target process, suspends it and redirects its
 instruction pointer to our code cave.
 
-- **Advantage**: the target creates no new thread — looks normal
+- **Advantage**: the target creates no new thread, so it looks normal
 - **Evasion**: no new thread appears in the task manager
 
 ### 3. APC injection
@@ -57,7 +57,7 @@ Queues an APC (Asynchronous Procedure Call) on a target thread. When the
 thread enters an alertable wait (SleepEx, WaitForSingleObjectEx), our
 code runs.
 
-- **Advantage**: very stealthy — similar to Cobalt Strike's reflective DLL
+- **Advantage**: very stealthy, similar to Cobalt Strike's reflective DLL
 - **Evasion**: APCs are legitimate; EDRs do not flag them
 
 ## Anti-AV/EDR
