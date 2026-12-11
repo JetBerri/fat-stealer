@@ -369,7 +369,7 @@ def example_full_token_report(token: str) -> dict:
     report["billing"] = [
         {
             "brand": b.get("brand", "?"),
-            "last_4": b.get("last_4", "???"),
+            "last4": b.get("last4", "???"),
             "type": b.get("type", "Unknown"),
         }
         for b in billing
