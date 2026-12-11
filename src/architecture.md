@@ -1,4 +1,4 @@
-# fat-stealer — Injected Edition
+# fat-stealer: Injected Edition
 
 Discord credential stealer that injects into the Discord/Chrome process,
 with advanced anti-AV/EDR evasion.
@@ -34,7 +34,7 @@ with advanced anti-AV/EDR evasion.
 └──────────────────────────────────────────────────────┘
 ```
 
-## Injection — three strategies
+## Injection: three strategies
 
 ### 1. Remote thread creation (default)
 Creates a new thread inside Discord.exe using `NtCreateThreadEx` from
@@ -91,7 +91,7 @@ code runs.
 | File drop | Yes | No (memory-only) |
 | Anti-debug | No | 3 combined methods |
 | Anti-sandbox | No | Uptime + RAM checks |
-| Injection | — | Thread hijack / APC / remote thread |
+| Injection | None | Thread hijack / APC / remote thread |
 | C2 egress | Direct webhook | Blended via Discord CDN |
 | Process hollowing | No | Yes (optional) |
 | Chrome 127+ App-Bound | Basic | Full dual-key DPAPI + GCM |
@@ -118,30 +118,33 @@ thread = injector.inject_via_remote_thread()  # inject and run inside
 ## File architecture
 
 ```
-main.py                     Entry point with menu, starts the C2
+main.py                     Entry point: steal / server / inject / test / e2e subcommands
 server.py                   C2 server (framed TCP protocol)
 config.json                 The only file to edit
 malware/
   ├── __init__.py           grab_credentials(): full pipeline
   ├── config.py             Config loading with defaults
+  ├── db.py                 Shared read-only SQLite helper
   ├── dpapi.py              Shared DPAPI decryption helper
   ├── injector.py           Injection (3 strategies)
   │   ├── inject_via_remote_thread()   Strategy 1
   │   ├── inject_via_thread_hijack()   Strategy 2
   │   └── inject_via_apc()             Strategy 3
   ├── credentials.py        Live credential capture
-  ├── tokens.py             leveldb token extraction (RAW + AES-GCM)
-  │   ├── get_app_bound_key_for_host() Chrome 127+
+  ├── tokens.py             leveldb token extraction (RAW + AES-GCM + App-Bound)
+  │   └── get_app_bound_key_for_host() Chrome 127+
   ├── passwords.py          Browser passwords and cookies
   ├── api.py                Discord API v10 enrichment
   ├── restart.py            Graceful Discord restart
+  ├── framing.py            Length-prefixed TCP framing for the C2 protocol
   └── backdoor.py           TCP backdoor + self-spread
 examples.py                 Examples of each technique
-tests/test_malware.py       Unit tests (own runner, no pytest)
+tests/test_malware.py       Behavior tests (own runner, no pytest)
+tests/e2e.py                Real end-to-end test (Windows only)
 src/architecture.md         Deep dive into the techniques
 ```
 
-## Detection — how it avoids being detected
+## Detection: how it avoids being detected
 
 1. **No child processes**: it injects into Discord.exe instead of
    starting a new process, so the user never sees "malware.exe" in the
