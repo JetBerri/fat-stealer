@@ -5,6 +5,7 @@
     python main.py server   Run the C2 listener (operator machine).
     python main.py inject   Write the payload into Discord's files.
     python main.py test     Run the test suite.
+    python main.py e2e      Run the real end-to-end test (Windows).
 
 Every behavior is configured through config.json; see the README.
 """
@@ -31,6 +32,7 @@ USAGE = """Usage:
   python main.py server   Start the C2 listener (operator machine)
   python main.py inject   Write the payload into Discord's files (no run)
   python main.py test     Run the test suite
+  python main.py e2e      Run the real end-to-end test (Windows)
 """
 
 
@@ -91,6 +93,12 @@ def run_tests() -> int:
     return subprocess.call([sys.executable, str(test_script)])
 
 
+def run_e2e() -> int:
+    """Run the real end-to-end test (Windows with Discord installed)."""
+    e2e_script = Path(__file__).resolve().parent / "tests" / "e2e.py"
+    return subprocess.call([sys.executable, str(e2e_script)])
+
+
 def main(argv: list[str]) -> int:
     """Dispatch the requested command."""
     if not argv:
@@ -106,6 +114,7 @@ def main(argv: list[str]) -> int:
         "server": run_server,
         "inject": run_inject,
         "test": run_tests,
+        "e2e": run_e2e,
     }
 
     handler = handlers.get(command)
