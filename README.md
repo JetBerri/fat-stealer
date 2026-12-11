@@ -140,7 +140,8 @@ You can also call the pieces individually from Python:
 
 ```python
 from malware import grab_credentials
-grab_credentials()      # reads config.json; explicit args override it
+
+grab_credentials()  # reads config.json; explicit args override it
 ```
 
 ## Persistent injection (optional)

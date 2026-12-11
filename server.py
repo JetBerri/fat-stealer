@@ -81,7 +81,7 @@ def start_command_session(client: socket.socket) -> None:
             print("\n[!] Disconnecting client.")
             break
 
-        except (ConnectionError, OSError):
+        except (ConnectionError, OSError, EOFError):
             print("[-] Client disconnected.")
             break
 
